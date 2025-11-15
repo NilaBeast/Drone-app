@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Drone Controller</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="topbar">
+    <div id="conn">Not connected</div>
+    <button id="connectBtn">Connect WS</button>
+    <button id="armBtn">ARM</button>
+    <button id="disarmBtn">DISARM</button>
+    <button id="stopBtn">STOP</button>
+    <button id="incBtn">INC</button>
+    <button id="decBtn">DEC</button>
+    <button id="statusBtn">STATUS</button>
+  </div>
+
+  <div id="main">
+    <div class="stickCol">
+      <div class="title">Left (Throttle / Yaw)</div>
+      <canvas id="leftStick" width="300" height="300"></canvas>
+      <div>Throttle: <span id="thrVal">0</span></div>
+      <div>Yaw: <span id="yawVal">0</span></div>
+    </div>
+
+    <div class="stickCol">
+      <div class="title">Right (Roll / Pitch)</div>
+      <canvas id="rightStick" width="300" height="300"></canvas>
+      <div>Roll: <span id="rollVal">0</span></div>
+      <div>Pitch: <span id="pitchVal">0</span></div>
+    </div>
+
+    <div class="controlsCol">
+      <div class="title">Motors</div>
+      M1 <input id="m1" type="range" min="0" max="255" value="0"><span id="m1v">0</span><br>
+      M2 <input id="m2" type="range" min="0" max="255" value="0"><span id="m2v">0</span><br>
+      M3 <input id="m3" type="range" min="0" max="255" value="0"><span id="m3v">0</span><br>
+      M4 <input id="m4" type="range" min="0" max="255" value="0"><span id="m4v">0</span><br>
+
+      <div class="title">Telemetry</div>
+      <pre id="telemetry">-</pre>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
